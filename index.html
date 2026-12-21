@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>206 Port Scanner Simulator - Cybersecurity</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+<svg class="logo" viewBox="0 0 64 64" aria-label="Radar logo"><circle cx="32" cy="32" r="28" fill="#0b1e3a" stroke="#38bdf8" stroke-width="3"/><circle cx="32" cy="32" r="18" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="32" cy="32" r="8" fill="none" stroke="#38bdf8" stroke-width="2"/><path d="M32 32 L52 14" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="40" r="3.5" fill="#f59e0b"/><circle cx="22" cy="20" r="3" fill="#4ade80"/></svg>
+<div><p class="kicker">Project 206 - Cybersecurity</p><h1>Port Scanner Simulator</h1>
+<p class="sub">Learn how port scanning works and what open ports mean - on fictional hosts, with zero real network traffic.</p></div>
+</header>
+<div class="banner">SIMULATION ONLY - every host, IP and result on this page is fictional teaching data. This page opens no sockets and sends no packets.</div>
+<main>
+<section class="card">
+<h2>1. Pick a fictional host and scan type</h2>
+<div class="row">
+<label>Host<select id="hostSel"></select></label>
+<label>Scan type<select id="scanSel">
+<option value="connect">TCP Connect scan</option>
+<option value="syn">SYN (half-open) scan</option>
+<option value="udp">UDP scan</option>
+</select></label>
+<label>Speed<select id="speedSel"><option value="450">Slow (learn)</option><option value="160" selected>Normal</option><option value="40">Fast</option></select></label>
+<button id="startBtn" class="primary">Start simulated scan</button>
+<button id="stopBtn" disabled>Stop</button>
+</div>
+<p id="hostInfo" class="note"></p>
+<div id="scanExplain" class="explain"></div>
+<div class="progressWrap"><div id="progress"></div></div>
+<p id="status" class="msg" role="status">Ready. Choose a host and start the simulation.</p>
+</section>
+
+<section class="card">
+<h2>2. Simulated results</h2>
+<div class="grid">
+<div class="stat"><span id="cOpen">0</span><label>Open</label></div>
+<div class="stat"><span id="cClosed">0</span><label>Closed</label></div>
+<div class="stat"><span id="cFiltered">0</span><label>Filtered</label></div>
+<div class="stat"><span id="cDone">0</span><label>Ports checked</label></div>
+</div>
+<div class="tableWrap"><table><thead><tr><th>Port</th><th>Service</th><th>State</th><th>Risk note</th><th>Hardening advice</th></tr></thead>
+<tbody id="tbody"><tr><td colspan="5">No scan yet.</td></tr></tbody></table></div>
+</section>
+
+<section class="card"><h2>3. Port and service reference</h2>
+<input type="search" id="refSearch" placeholder="Search port or service, for example 443 or SSH">
+<div class="tableWrap"><table><thead><tr><th>Port</th><th>Protocol</th><th>Service</th><th>What it does</th></tr></thead><tbody id="refBody"></tbody></table></div>
+</section>
+
+<section class="card"><h2>Key ideas</h2><ul class="learn">
+<li><b>Open:</b> a service accepted the probe. Every open port is a door - it should be there on purpose and patched.</li>
+<li><b>Closed:</b> the host answered but nothing listens there. Normal and safer.</li>
+<li><b>Filtered:</b> no answer at all - a firewall is probably dropping the probe silently.</li>
+<li><b>Defender view:</b> scan your own machines regularly, close what you do not need, and prefer encrypted services (HTTPS over HTTP, SSH over Telnet).</li>
+</ul></section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body></html>
